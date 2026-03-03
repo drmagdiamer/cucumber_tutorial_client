@@ -1,12 +1,15 @@
 package com.javaInnovation.cucumber.cucumberClient.cucumber;
 
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.notNullValue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.javaInnovation.cucumber.cucumberClient.model.PersonDao;
 import com.javaInnovation.cucumber.cucumberClient.repository.PersonRepo;
 import io.cucumber.java.Before;
+import io.cucumber.java.PendingException;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -67,5 +70,11 @@ public class PersonStepDefinitions {
 
     assertNotNull(personDao, "Person was not found in the database");
     assertEquals(expectedAddress, personDao.getAddress(), "Address in DB did not match");
+  }
+
+  @And("the response should have an id")
+  public void theResponseShouldHaveAndId() {
+    // Write code here that turns the phrase above into concrete actions
+    response.then().body("id", notNullValue());
   }
 }

@@ -6,6 +6,7 @@ Feature: Create a new person
     When I send a POST request with name "John Doe2" and address "123 Java Lane"
     Then the response status code should be 201
     And the response should contain the name "John Doe2"
+    And the response should have an id
     And the person "John Doe2" should exist in the database with address "123 Java Lane"
 
   Scenario Outline: Successfully create multiple persons
